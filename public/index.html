@@ -85,7 +85,7 @@ async function ask(text){
  if(!text.trim())return;ensureToken();player.pause();ctrl?.abort();ctrl=new AbortController();
  add('u','› '+text);const out=add('', '');setState('think');let full='';
  try{const r=await fetch('/api/chat',{method:'POST',headers:J(),signal:ctrl.signal,body:JSON.stringify({message:text,mode:$('mode').value})});
-  if(!r.ok){out.className='m e';out.textContent=(await r.json()).error;if(r.status==401){sessionStorage.clear();token=''}setState('');return}
+  if(!r.ok){out.className='m e';out.textContent=(await r.json().catch(()=>({error:'Server error '+r.status+' (fungsi API crash). Cek /api/health'}))).error;if(r.status==401){sessionStorage.clear();token=''}setState('');return}
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n\n');buf=parts.pop();
    for(const p of parts){const e=JSON.parse(p.slice(6));
