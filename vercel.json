@@ -1,7 +1,7 @@
 {
-  "outputDirectory": "public",
+  "framework": null,
+  "buildCommand": "",
   "functions": {
-    "api/chat.js": { "maxDuration": 60, "includeFiles": "migrations/**" },
-    "api/*.js": { "includeFiles": "migrations/**" }
+    "api/*.js": { "maxDuration": 60, "includeFiles": "migrations/**" }
   }
 }
